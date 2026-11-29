@@ -35,7 +35,7 @@ Learners work in two browser tabs, the Editor and the App preview. The editor op
 
 | Area | Where | What it shows |
 |---|---|---|
-| Code | Top centre, about three fifths of the width | `FhirEngineSetup.kt`, already open |
+| Code | Top centre, about three fifths of the width | The seven files the guide changes, open as tabs in the order the steps use them, with `FhirEngineSetup.kt` in front |
 | Build log | Under the code | Each build, its errors, plain advice for the common ones and the steps still to do |
 | Output | A tab next to the build log | What the app prints, which is each request to the FHIR server and the reason when a sync fails |
 | Terminal | A tab next to the output | An ordinary shell |

@@ -270,7 +270,7 @@ A path such as `shared/src/commonMain/kotlin/dev/ohs/fhir/codelab/` tells you wh
 
 **To open one of the seven files**
 
-`FhirEngineSetup.kt` is already open when the Editor starts. For the others, open `shared` in the Explorer, then `src`, then the folder shown as `commonMain/kotlin/dev/ohs/fhir/codelab`, and click the file. All seven sit side by side in that folder. Each file you open gets its own tab above the code.
+All seven are already open when the Editor starts. Each has its own tab above the code, in the order the steps use them, so click a tab to change file. If you close one, open `shared` in the Explorer, then `src`, then the folder shown as `commonMain/kotlin/dev/ohs/fhir/codelab`, and click the file. All seven sit side by side in that folder.
 
 The same folder holds three more files, `App.kt`, `ForegroundSyncLauncher.kt` and `SyncLauncher.kt`. You do not change those.
 
@@ -456,7 +456,7 @@ In this step, you'll initialize the FHIR Engine with the address of your local F
 
 Start with the five imports this step needs. The web editor does not add imports for you, so you paste them in yourself, before any other code.
 
-1. Go to `shared/src/commonMain/kotlin/dev/ohs/fhir/codelab/FhirEngineSetup.kt`. It is the file that is open in the Code area.
+1. Go to `shared/src/commonMain/kotlin/dev/ohs/fhir/codelab/FhirEngineSetup.kt`. It is the first tab in the Code area.
 2. Find the `// 4 Imports for the FHIR Engine` comment. It is on line 18, just under the line that starts with `package`.
 3. Replace that comment with the following code. The first line puts the comment back, so the imports end up right under it.
 

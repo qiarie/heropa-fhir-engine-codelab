@@ -28,7 +28,18 @@ const { execFile } = require('child_process');
 const insert = require('./insert');
 
 const GUIDE = process.env.CODELAB_GUIDE || '/opt/codelab/guide/course-manual.md';
-const APP_FILE = (process.env.CODELAB_DIR || '') + '/shared/src/commonMain/kotlin/dev/ohs/fhir/codelab/FhirEngineSetup.kt';
+// The files the guide asks a learner to change, in the order its steps first
+// use them. They open as tabs in this order, with the first one in front.
+const APP_SOURCE = (process.env.CODELAB_DIR || '') + '/shared/src/commonMain/kotlin/dev/ohs/fhir/codelab/';
+const APP_FILES = [
+  'FhirEngineSetup.kt', // step 4
+  'DownloadWorkManagerImpl.kt', // step 5
+  'AppFhirSyncTask.kt', // step 5
+  'PatientListViewModel.kt', // step 5
+  'PatientListScreen.kt', // step 5
+  'RegistrationScreen.kt', // step 8
+  'EngineWorkflowRepository.kt', // step 10
+].map((name) => APP_SOURCE + name);
 const LAB_URL = (process.env.LAB_URL || '').replace(/\/+$/, '');
 const REDUCED = process.env.LAB_MODE === 'reduced';
 const GUIDE_EDITOR = 'vscode.markdown.preview.editor';
@@ -146,8 +157,15 @@ async function arrange(want) {
     return;
   }
 
-  if (!vscode.window.activeTextEditor && fs.existsSync(APP_FILE)) {
-    await vscode.window.showTextDocument(vscode.Uri.file(APP_FILE), { viewColumn: COLUMN.code, preview: false });
+  if (!vscode.window.activeTextEditor) {
+    const files = APP_FILES.filter((file) => fs.existsSync(file));
+    for (const file of files) {
+      await vscode.window.showTextDocument(vscode.Uri.file(file), { viewColumn: COLUMN.code, preview: false });
+    }
+    // The last file opened is in front, so the first one is shown again.
+    if (files.length > 1) {
+      await vscode.window.showTextDocument(vscode.Uri.file(files[0]), { viewColumn: COLUMN.code, preview: false });
+    }
   }
   await vscode.commands.executeCommand('vscode.setEditorLayout', LAYOUT);
 
