@@ -32,7 +32,7 @@ fhirEngine.create(*tasks.toTypedArray())
 <li><code>FhirOperator</code> is the entry point of the workflow library. It finds the PlanDefinition by its
 canonical URL, <code>REGISTRATION_PLAN</code>, which is already in the starter.</li>
 <li><code>generateCarePlan()</code> runs
-<a href="https://hl7.org/fhir/R4/plandefinition-operation-apply.html"><code>PlanDefinition/$apply</code></a> for the
+<a target="_blank" rel="noopener noreferrer" href="https://hl7.org/fhir/R4/plandefinition-operation-apply.html"><code>PlanDefinition/$apply</code></a> for the
 patient. It checks the condition of each action, and creates a Task with the intent <code>proposal</code>
 for each action that applies. It returns the Tasks inside a CarePlan, in <code>contained</code>.</li>
 <li><code>variables</code> makes <code>%today</code> available to the conditions. <code>generateCarePlan()</code> also takes

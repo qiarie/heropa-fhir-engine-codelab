@@ -1282,8 +1282,37 @@ The other platforms need tools the lab does not have. To try them, follow the [p
 
 ## Troubleshooting
 
+### Command cheat sheet
+
+The lab has two terminals, and each command works in only one of them. Most trouble with a command comes from typing it in the wrong one.
+
+| Terminal | Where it is | Commands that work there |
+|---|---|---|
+| **Terminal** tab in the Editor | Under the code, next to the Output tab | `step`, `build`, `fix-imports` and `reset-server` |
+| Heropa terminal | The terminal of your lab VM, on the Heropa page | `./lab-init.sh` |
+
+| Command | Type it in | What it does |
+|---|---|---|
+| `step 4` to `step 11` | **Terminal** tab in the Editor | Replaces the seven code files with a working version as they stand at the end of that step. Use it to jump to a step, or to get past one that will not build. |
+| `step reset` | **Terminal** tab in the Editor | Puts the seven code files back to the starter versions |
+| `build` | **Terminal** tab in the Editor | Builds the app from the files as they were last saved |
+| `fix-imports` | **Terminal** tab in the Editor | Adds the imports the code in the seven files needs. The **Fix imports** button does the same. |
+| `reset-server` | **Terminal** tab in the Editor | Empties the FHIR server and loads the three test patients again |
+| `./lab-init.sh` | Heropa terminal | Starts the lab, or brings it back when the tabs stop loading. It keeps your code. |
+| `./lab-init.sh --info` | Heropa terminal | Prints your addresses and the Editor password again |
+
+Type a command, then press Enter. For the two Heropa commands, type `cd ~/heropa-fhir-engine-codelab` first.
+
+**Do not install anything when a command is not found.** If the terminal answers `command not found` for `step`, or offers to install it, you are in the Heropa terminal. The `step` it offers is another program with the same name, and it does nothing for this lab. Go to the Editor, click the **Terminal** tab under the code and type the command there.
+
+The `step` commands copy your own files to the `backups` folder in your home folder before they change anything, so nothing you wrote is lost. If the **Terminal** tab is gone, reload the Editor page and it comes back.
+
+### Symptoms and fixes
+
 | Symptom | Fix |
 |---|---|
+| `step 5` or `step reset` answers `command not found`, or the terminal offers to install `step` | You typed it in the Heropa terminal. Type it in the **Terminal** tab of the Editor, under the code. Do not install anything. |
+| You ran `step` and a file in the Editor looks the same as before | The file had changes you did not save, marked by a white dot on its tab, and the Editor keeps showing those. Close the tab, choose **Don't Save**, and open the file again. |
 | You saved a file and the Build log shows no new build | Check the file's tab for a white dot, which means it is not saved yet. Then click **Build now** at the very bottom of the Editor, or type `build` in the **Terminal** tab. |
 | The App preview tab says the app is still building | Wait for `BUILD OK` in the Build log. The page reloads automatically. |
 | The App preview tab did not change after a build | Check that **Auto refresh** is ticked, or click **Refresh**. If it still shows the old version, check that the Build log says `BUILD OK` and not `BUILD FAILED`. |

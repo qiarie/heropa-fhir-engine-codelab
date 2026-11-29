@@ -1,7 +1,7 @@
 <h1>Manage FHIR resources using the Kotlin FHIR Engine</h1>
 <p>This guide takes you through the codelab on the Heropa lab, where you write the code in an editor in your browser and the app runs as a web page. A FHIR server for the app to talk to is already running in your lab. You install nothing.</p>
-<p>It is built on the <a href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a>, which was written for Android Studio on your own computer. This guide covers the lab only. If you would rather work in Android Studio, follow the <a href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> instead of this guide.</p>
-<p>The codelab text comes from the <a href="https://github.com/ohs-foundation/kotlin-fhir-engine">Kotlin FHIR Engine</a> project under <code>codelabs</code> directory and is used under the Apache License 2.0.</p>
+<p>It is built on the <a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a>, which was written for Android Studio on your own computer. This guide covers the lab only. If you would rather work in Android Studio, follow the <a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> instead of this guide.</p>
+<p>The codelab text comes from the <a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-engine">Kotlin FHIR Engine</a> project under <code>codelabs</code> directory and is used under the Apache License 2.0.</p>
 <h2>1. Before you begin</h2>
 <h3>What you'll build</h3>
 <p>In this codelab, you're going to build a Kotlin Multiplatform app with the Kotlin FHIR Engine. Your
@@ -25,12 +25,12 @@ Android, iOS, Desktop (JVM) and Web (Wasm).</p>
 <p>On the lab you need only a recent version of Chrome, Edge, Brave, Firefox or Safari, in an ordinary window. The app keeps its data in the browser, which private or incognito windows may not allow.</p>
 <p>You do not need to know Kotlin. Every change is given in full, and this guide says exactly which file to open and where to put each line.</p>
 <p>This codelab is focused on the
-<a href="https://github.com/ohs-foundation/kotlin-fhir-engine">Kotlin FHIR Engine</a>, with a short look at
-<a href="https://github.com/ohs-foundation/kotlin-fhir-data-capture">Kotlin FHIR Data Capture</a> and
-<a href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> at the end. Non-relevant concepts
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-engine">Kotlin FHIR Engine</a>, with a short look at
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-data-capture">Kotlin FHIR Data Capture</a> and
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> at the end. Non-relevant concepts
 and code blocks are glossed over and are provided for you to simply copy and paste. If you haven't
 built a Kotlin Multiplatform app before, you can start by
-<a href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-create-first-app.html">creating your first Compose Multiplatform app</a>.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-create-first-app.html">creating your first Compose Multiplatform app</a>.</p>
 <h2>2. Get the code and start a FHIR server</h2>
 <h3>Start your lab</h3>
 <ol>
@@ -303,7 +303,7 @@ The tabs stopped loading? Run ./lab-init.sh again. It is safe at any time.
 <h3>Download the code</h3>
 <p>There is nothing to download on the lab. The code is already there, and the Editor opens on the <code>codelabs</code> folder. The Explorer on the left shows what is inside it.</p>
 <h3>Start a local FHIR server with test data</h3>
-<p><a href="https://hapifhir.io/hapi-fhir/">HAPI FHIR</a> is a popular open source FHIR server. We use a local
+<p><a target="_blank" rel="noopener noreferrer" href="https://hapifhir.io/hapi-fhir/">HAPI FHIR</a> is a popular open source FHIR server. We use a local
 HAPI FHIR server in our codelab for the app to connect to.</p>
 <p>On the lab the server is already running. Three test patients are already loaded into it, together with the PlanDefinition you'll use in step 10. You run no Docker command. The server answers at your lab address followed by <code>/fhir/</code>.</p>
 <p>To verify that the test data is available on the server, open the <strong>FHIR server</strong> address that <code>./lab-init.sh</code> printed, which is your lab address followed by <code>/fhir/Patient</code>, in a new browser tab. You should see a FHIR Bundle as the search result with a <code>total</code> count of 3.</p>
@@ -379,7 +379,7 @@ been added to the
 </code></pre>
 <p>Because the dependencies are in <code>commonMain</code>, Gradle picks the right artifact for each target
 platform.</p>
-<p>The FHIR model is <a href="https://github.com/ohs-foundation/kotlin-fhir">Kotlin FHIR</a>, not HAPI. Kotlin
+<p>The FHIR model is <a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir">Kotlin FHIR</a>, not HAPI. Kotlin
 FHIR resources are immutable. To change a resource, make a copy with <code>copy(...)</code>.</p>
 <p>You change nothing in this part. It only shows what is already in the project.</p>
 <h3>Sync your project with Gradle files</h3>
@@ -392,7 +392,7 @@ see there isn't much here yet, so let's get right into creating the FHIR Engine!
 <p><img src="https://raw.githubusercontent.com/ohs-foundation/kotlin-fhir-engine/455f438a548aa5a04cfca78c57612ca382a2d15e/codelabs/images/image6.png" alt="The Hello World app on an Android phone" style="max-width: 100%; height: auto; border: 1px solid #ddd;" /></p>
 <h3>Run the app on other platforms</h3>
 <p>The lab builds and runs the Web (Wasm) version of the app and no other. You do not type any command. The lab builds the app automatically every time you save a file, as the next part explains.</p>
-<p>The app is built with Kotlin Multiplatform, so the same code also runs on Android, iOS and Desktop. The <a href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> shows how to run it on each of them.</p>
+<p>The app is built with Kotlin Multiplatform, so the same code also runs on Android, iOS and Desktop. The <a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> shows how to run it on each of them.</p>
 <h3>How to run the app</h3>
 <p>You do the same four things for every step of the codelab.</p>
 <ol>
@@ -775,7 +775,7 @@ implementation, which is already in the starter:</p>
 app's coroutine. The sync stops if the app closes.</li>
 </ul>
 <p>The lab runs the web app, so this is the launcher your app uses. A sync runs only while the App preview tab is open. The lab has added a line to <code>ForegroundSyncLauncher.kt</code>, which prints the reason when a sync fails so that you can read it in the Output tab.</p>
-<p>On Android a different launcher keeps the sync running in the background. The <a href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> describes it.</p>
+<p>On Android a different launcher keeps the sync running in the background. The <a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> describes it.</p>
 <h3>Step 3: Start the sync</h3>
 <p>Open <code>PatientListViewModel.kt</code>. Find the
 <code>// 5.3 Replace with code from the codelab to start the sync.</code> comment in <code>triggerOneTimeSync()</code>
@@ -984,7 +984,7 @@ to filter the list of patients.</p>
 <p><img src="https://raw.githubusercontent.com/ohs-foundation/kotlin-fhir-engine/455f438a548aa5a04cfca78c57612ca382a2d15e/codelabs/images/image9.png" alt="The patient list filtered by name on an Android phone" style="max-width: 100%; height: auto; border: 1px solid #ddd;" /></p>
 <h2>8. Show a registration form</h2>
 <p>In this step, you'll add a patient registration form with
-<a href="https://github.com/ohs-foundation/kotlin-fhir-data-capture">Kotlin FHIR Data Capture</a>. The form is
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-data-capture">Kotlin FHIR Data Capture</a>. The form is
 a FHIR Questionnaire, and the library renders it for you.</p>
 <p>The starter already has what you need around the form:</p>
 <ul>
@@ -1036,11 +1036,11 @@ list, but the patient isn't saved yet, because <code>registerPatient()</code> is
 <p>The picture below shows the registration form on an Android phone.</p>
 <p><img src="https://raw.githubusercontent.com/ohs-foundation/kotlin-fhir-engine/455f438a548aa5a04cfca78c57612ca382a2d15e/codelabs/images/image10.png" alt="The registration form on an Android phone" style="max-width: 100%; height: auto; border: 1px solid #ddd;" /></p>
 <p>To learn more about rendering forms, follow the
-<a href="https://github.com/ohs-foundation/kotlin-fhir-data-capture/tree/main/codelabs">Data Capture codelab</a>.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-data-capture/tree/main/codelabs">Data Capture codelab</a>.</p>
 <h2>9. Save the registered patient</h2>
 <p>In this step, you'll turn the answers into a FHIR Patient and save it in the local database.
 Turning answers into FHIR resources is called
-<a href="https://hl7.org/fhir/uv/sdc/STU4/extraction.html">data extraction</a>. The questionnaire contains a
+<a target="_blank" rel="noopener noreferrer" href="https://hl7.org/fhir/uv/sdc/STU4/extraction.html">data extraction</a>. The questionnaire contains a
 Patient template, and the <code>TemplateExtractionEngine</code> class of Kotlin FHIR Data Capture fills it in
 with the answers.</p>
 <p>Open <code>PatientListViewModel.kt</code>. Make the two changes below in order.</p>
@@ -1077,7 +1077,7 @@ it, then open your lab address followed by <code>/fhir/Patient</code> in a brows
 <p>If you would rather jump to the finished code, type <code>step 9</code> in the <strong>Terminal</strong> tab.</p>
 <h2>10. Connect the workflow library to the engine</h2>
 <p>In the next step, you'll use the
-<a href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> library to apply a
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> library to apply a
 PlanDefinition to each new patient. A PlanDefinition lists actions to take for a patient, and rules
 that decide which actions apply. In this step, you'll download the PlanDefinition to the device,
 and give the workflow library access to the local database.</p>
@@ -1194,7 +1194,7 @@ fhirEngine.create(*tasks.toTypedArray())
 <li><code>FhirOperator</code> is the entry point of the workflow library. It finds the PlanDefinition by its
 canonical URL, <code>REGISTRATION_PLAN</code>, which is already in the starter.</li>
 <li><code>generateCarePlan()</code> runs
-<a href="https://hl7.org/fhir/R4/plandefinition-operation-apply.html"><code>PlanDefinition/$apply</code></a> for the
+<a target="_blank" rel="noopener noreferrer" href="https://hl7.org/fhir/R4/plandefinition-operation-apply.html"><code>PlanDefinition/$apply</code></a> for the
 patient. It checks the condition of each action, and creates a Task with the intent <code>proposal</code>
 for each action that applies. It returns the Tasks inside a CarePlan, in <code>contained</code>.</li>
 <li><code>variables</code> makes <code>%today</code> available to the conditions. <code>generateCarePlan()</code> also takes
@@ -1243,14 +1243,14 @@ FHIR Data Capture and Kotlin FHIR Workflow:</p>
 <li>Download the Tasks too, by adding <code>Task</code> to the <code>urls</code> queue in <code>DownloadWorkManagerImpl</code>, so
 that Tasks created on another device show up</li>
 <li>Move a proposed Task through its lifecycle with <code>ActivityFlow</code> in the
-<a href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> library</li>
-<li>Add periodic sync. See <a href="https://github.com/ohs-foundation/kotlin-fhir-engine/tree/main/engine-app"><code>engine-app</code></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> library</li>
+<li>Add periodic sync. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-engine/tree/main/engine-app"><code>engine-app</code></a>
 for an example on every platform.</li>
 <li>Explore the Search API.
-<a href="https://ohs-foundation.github.io/ohs-docs/fhir-foundations/kotlin-fhir-engine/persist-and-search/">Search the local store</a>
+<a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/fhir-foundations/kotlin-fhir-engine/persist-and-search/">Search the local store</a>
 describes the search parameter types, modifiers and prefixes.</li>
 </ul>
-<p>The other platforms need tools the lab does not have. To try them, follow the <a href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> on your own computer. Here are some things you can try on the lab.</p>
+<p>The other platforms need tools the lab does not have. To try them, follow the <a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> on your own computer. Here are some things you can try on the lab.</p>
 <ul>
 <li>In step 7, change <code>StringFilterModifier.CONTAINS</code> to <code>StringFilterModifier.STARTS_WITH</code>, save, and search for <code>by</code></li>
 <li>In <code>PatientListViewModel.kt</code>, change <code>Order.ASCENDING</code> to <code>Order.DESCENDING</code> in <code>refreshPatients()</code>, save, and click <strong>Sync</strong></li>
@@ -1258,6 +1258,79 @@ describes the search parameter types, modifiers and prefixes.</li>
 <li>Click <strong>Update</strong>, then read the Output tab to see the request the app sent to the server for the two changed patients</li>
 </ul>
 <h2>Troubleshooting</h2>
+<h3>Command cheat sheet</h3>
+<p>The lab has two terminals, and each command works in only one of them. Most trouble with a command comes from typing it in the wrong one.</p>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+<thead>
+<tr>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Terminal</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Where it is</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Commands that work there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Under the code, next to the Output tab</td>
+<td style="border: 1px solid #333; padding: 8px;"><code>step</code>, <code>build</code>, <code>fix-imports</code> and <code>reset-server</code></td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;">Heropa terminal</td>
+<td style="border: 1px solid #333; padding: 8px;">The terminal of your lab VM, on the Heropa page</td>
+<td style="border: 1px solid #333; padding: 8px;"><code>./lab-init.sh</code></td>
+</tr>
+</tbody>
+</table>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+<thead>
+<tr>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Command</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Type it in</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>step 4</code> to <code>step 11</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Replaces the seven code files with a working version as they stand at the end of that step. Use it to jump to a step, or to get past one that will not build.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>step reset</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Puts the seven code files back to the starter versions</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>build</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Builds the app from the files as they were last saved</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>fix-imports</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Adds the imports the code in the seven files needs. The <strong>Fix imports</strong> button does the same.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>reset-server</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Empties the FHIR server and loads the three test patients again</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>./lab-init.sh</code></td>
+<td style="border: 1px solid #333; padding: 8px;">Heropa terminal</td>
+<td style="border: 1px solid #333; padding: 8px;">Starts the lab, or brings it back when the tabs stop loading. It keeps your code.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>./lab-init.sh --info</code></td>
+<td style="border: 1px solid #333; padding: 8px;">Heropa terminal</td>
+<td style="border: 1px solid #333; padding: 8px;">Prints your addresses and the Editor password again</td>
+</tr>
+</tbody>
+</table>
+<p>Type a command, then press Enter. For the two Heropa commands, type <code>cd ~/heropa-fhir-engine-codelab</code> first.</p>
+<p style="border-left: 4px solid #4a90d9; background: #eef5fc; padding: 8px 12px;"><strong>Do not install anything when a command is not found.</strong> If the terminal answers <code>command not found</code> for <code>step</code>, or offers to install it, you are in the Heropa terminal. The <code>step</code> it offers is another program with the same name, and it does nothing for this lab. Go to the Editor, click the <strong>Terminal</strong> tab under the code and type the command there.</p>
+<p>The <code>step</code> commands copy your own files to the <code>backups</code> folder in your home folder before they change anything, so nothing you wrote is lost. If the <strong>Terminal</strong> tab is gone, reload the Editor page and it comes back.</p>
+<h3>Symptoms and fixes</h3>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
 <thead>
 <tr>
@@ -1266,6 +1339,14 @@ describes the search parameter types, modifiers and prefixes.</li>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>step 5</code> or <code>step reset</code> answers <code>command not found</code>, or the terminal offers to install <code>step</code></td>
+<td style="border: 1px solid #333; padding: 8px;">You typed it in the Heropa terminal. Type it in the <strong>Terminal</strong> tab of the Editor, under the code. Do not install anything.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;">You ran <code>step</code> and a file in the Editor looks the same as before</td>
+<td style="border: 1px solid #333; padding: 8px;">The file had changes you did not save, marked by a white dot on its tab, and the Editor keeps showing those. Close the tab, choose <strong>Don't Save</strong>, and open the file again.</td>
+</tr>
 <tr>
 <td style="border: 1px solid #333; padding: 8px;">You saved a file and the Build log shows no new build</td>
 <td style="border: 1px solid #333; padding: 8px;">Check the file's tab for a white dot, which means it is not saved yet. Then click <strong>Build now</strong> at the very bottom of the Editor, or type <code>build</code> in the <strong>Terminal</strong> tab.</td>

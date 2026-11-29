@@ -22,14 +22,14 @@ FHIR Data Capture and Kotlin FHIR Workflow:</p>
 <li>Download the Tasks too, by adding <code>Task</code> to the <code>urls</code> queue in <code>DownloadWorkManagerImpl</code>, so
 that Tasks created on another device show up</li>
 <li>Move a proposed Task through its lifecycle with <code>ActivityFlow</code> in the
-<a href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> library</li>
-<li>Add periodic sync. See <a href="https://github.com/ohs-foundation/kotlin-fhir-engine/tree/main/engine-app"><code>engine-app</code></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-workflow">Kotlin FHIR Workflow</a> library</li>
+<li>Add periodic sync. See <a target="_blank" rel="noopener noreferrer" href="https://github.com/ohs-foundation/kotlin-fhir-engine/tree/main/engine-app"><code>engine-app</code></a>
 for an example on every platform.</li>
 <li>Explore the Search API.
-<a href="https://ohs-foundation.github.io/ohs-docs/fhir-foundations/kotlin-fhir-engine/persist-and-search/">Search the local store</a>
+<a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/fhir-foundations/kotlin-fhir-engine/persist-and-search/">Search the local store</a>
 describes the search parameter types, modifiers and prefixes.</li>
 </ul>
-<p>The other platforms need tools the lab does not have. To try them, follow the <a href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> on your own computer. Here are some things you can try on the lab.</p>
+<p>The other platforms need tools the lab does not have. To try them, follow the <a target="_blank" rel="noopener noreferrer" href="https://ohs-foundation.github.io/ohs-docs/tutorials-and-codelabs/engine/">published codelab</a> on your own computer. Here are some things you can try on the lab.</p>
 <ul>
 <li>In step 7, change <code>StringFilterModifier.CONTAINS</code> to <code>StringFilterModifier.STARTS_WITH</code>, save, and search for <code>by</code></li>
 <li>In <code>PatientListViewModel.kt</code>, change <code>Order.ASCENDING</code> to <code>Order.DESCENDING</code> in <code>refreshPatients()</code>, save, and click <strong>Sync</strong></li>

@@ -1,4 +1,77 @@
 <h2>Troubleshooting</h2>
+<h3>Command cheat sheet</h3>
+<p>The lab has two terminals, and each command works in only one of them. Most trouble with a command comes from typing it in the wrong one.</p>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+<thead>
+<tr>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Terminal</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Where it is</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Commands that work there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Under the code, next to the Output tab</td>
+<td style="border: 1px solid #333; padding: 8px;"><code>step</code>, <code>build</code>, <code>fix-imports</code> and <code>reset-server</code></td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;">Heropa terminal</td>
+<td style="border: 1px solid #333; padding: 8px;">The terminal of your lab VM, on the Heropa page</td>
+<td style="border: 1px solid #333; padding: 8px;"><code>./lab-init.sh</code></td>
+</tr>
+</tbody>
+</table>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+<thead>
+<tr>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Command</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">Type it in</th>
+<th style="border: 1px solid #333; padding: 8px; text-align: left; background: #f5f5f5;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>step 4</code> to <code>step 11</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Replaces the seven code files with a working version as they stand at the end of that step. Use it to jump to a step, or to get past one that will not build.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>step reset</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Puts the seven code files back to the starter versions</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>build</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Builds the app from the files as they were last saved</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>fix-imports</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Adds the imports the code in the seven files needs. The <strong>Fix imports</strong> button does the same.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>reset-server</code></td>
+<td style="border: 1px solid #333; padding: 8px;"><strong>Terminal</strong> tab in the Editor</td>
+<td style="border: 1px solid #333; padding: 8px;">Empties the FHIR server and loads the three test patients again</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>./lab-init.sh</code></td>
+<td style="border: 1px solid #333; padding: 8px;">Heropa terminal</td>
+<td style="border: 1px solid #333; padding: 8px;">Starts the lab, or brings it back when the tabs stop loading. It keeps your code.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>./lab-init.sh --info</code></td>
+<td style="border: 1px solid #333; padding: 8px;">Heropa terminal</td>
+<td style="border: 1px solid #333; padding: 8px;">Prints your addresses and the Editor password again</td>
+</tr>
+</tbody>
+</table>
+<p>Type a command, then press Enter. For the two Heropa commands, type <code>cd ~/heropa-fhir-engine-codelab</code> first.</p>
+<p style="border-left: 4px solid #4a90d9; background: #eef5fc; padding: 8px 12px;"><strong>Do not install anything when a command is not found.</strong> If the terminal answers <code>command not found</code> for <code>step</code>, or offers to install it, you are in the Heropa terminal. The <code>step</code> it offers is another program with the same name, and it does nothing for this lab. Go to the Editor, click the <strong>Terminal</strong> tab under the code and type the command there.</p>
+<p>The <code>step</code> commands copy your own files to the <code>backups</code> folder in your home folder before they change anything, so nothing you wrote is lost. If the <strong>Terminal</strong> tab is gone, reload the Editor page and it comes back.</p>
+<h3>Symptoms and fixes</h3>
 <table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
 <thead>
 <tr>
@@ -7,6 +80,14 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;"><code>step 5</code> or <code>step reset</code> answers <code>command not found</code>, or the terminal offers to install <code>step</code></td>
+<td style="border: 1px solid #333; padding: 8px;">You typed it in the Heropa terminal. Type it in the <strong>Terminal</strong> tab of the Editor, under the code. Do not install anything.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #333; padding: 8px;">You ran <code>step</code> and a file in the Editor looks the same as before</td>
+<td style="border: 1px solid #333; padding: 8px;">The file had changes you did not save, marked by a white dot on its tab, and the Editor keeps showing those. Close the tab, choose <strong>Don't Save</strong>, and open the file again.</td>
+</tr>
 <tr>
 <td style="border: 1px solid #333; padding: 8px;">You saved a file and the Build log shows no new build</td>
 <td style="border: 1px solid #333; padding: 8px;">Check the file's tab for a white dot, which means it is not saved yet. Then click <strong>Build now</strong> at the very bottom of the Editor, or type <code>build</code> in the <strong>Terminal</strong> tab.</td>

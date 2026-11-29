@@ -107,6 +107,9 @@ def convert(markdown):
     page = re.sub(r"<td(?: style=\"[^\"]*\")?>", f'<td style="{TD}">', page)
     page = re.sub(r"<pre><code(?: class=\"[^\"]*\")?>", f'<pre style="{PRE}"><code style="{CODE}">', page)
     page = re.sub(r"<img ([^>]*?) ?/?>", rf'<img \1 style="{IMG}" />', page)
+    # A link opens in a new browser tab, so the Heropa course stays open in
+    # the tab the learner is reading.
+    page = page.replace("<a href=", '<a target="_blank" rel="noopener noreferrer" href=')
     return page
 
 

@@ -270,7 +270,7 @@ The tabs stopped loading? Run ./lab-init.sh again. It is safe at any time.
 <h3>Download the code</h3>
 <p>There is nothing to download on the lab. The code is already there, and the Editor opens on the <code>codelabs</code> folder. The Explorer on the left shows what is inside it.</p>
 <h3>Start a local FHIR server with test data</h3>
-<p><a href="https://hapifhir.io/hapi-fhir/">HAPI FHIR</a> is a popular open source FHIR server. We use a local
+<p><a target="_blank" rel="noopener noreferrer" href="https://hapifhir.io/hapi-fhir/">HAPI FHIR</a> is a popular open source FHIR server. We use a local
 HAPI FHIR server in our codelab for the app to connect to.</p>
 <p>On the lab the server is already running. Three test patients are already loaded into it, together with the PlanDefinition you'll use in step 10. You run no Docker command. The server answers at your lab address followed by <code>/fhir/</code>.</p>
 <p>To verify that the test data is available on the server, open the <strong>FHIR server</strong> address that <code>./lab-init.sh</code> printed, which is your lab address followed by <code>/fhir/Patient</code>, in a new browser tab. You should see a FHIR Bundle as the search result with a <code>total</code> count of 3.</p>
